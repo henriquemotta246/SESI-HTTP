@@ -92,31 +92,64 @@ app.put("/aluno/:id", (req, res) => {
         email,
         turma
     };
-    
+
     res.status(200).json(alunos[indice]);
 
-}); 
+});
 
-// DELETTE - EXCLUIR ALUNO  alunos
+// PUTCH -  EDITAR ALGUMA COISA EXPECIFICA
 
-app.delete ("/aluno/:id", (req, res) => {
+app.patch("/aluno/:id", (req, res) => {
     const id = Number(req.params.id);
 
-    const existe = alunos.some(a => a.id === id );
+    const existe = alunos.some(a => a.id === id);
 
-    if(!existe) {
+    if (!existe) {
         res.status(404).json({
             mensagem: "aluno nao escontrado"
-            });
-        }
-        alunos = alunos.filter(a => a.id !== id);
-        res.status(204).send();
+        });
+
+
+    }
+
+    const aluno = alunos.find(a => a.id === id);
+
+    const { nome, email, turma } = req.body;
+
+    if (nome !== undefined) aluno.nome = nome;
+    if (email !== undefined) aluno.email = email;
+    if (turma !== undefined) aluno.turma = turma;
+
+    res.status(200).json({
+        mensagem: "aluno atualizado com sucesso"
 
     });
 
-    // INICIAR SERVIDOR
 
-    app.listen(PORT, () => {
-        console.log(`API executando em http://localhost:${PORT}`);
-        
-    });
+
+});
+
+
+// DELETTE - EXCLUIR ALUNO  alunos 
+
+app.delete("/aluno/:id", (req, res) => {
+    const id = Number(req.params.id);
+
+    const existe = alunos.some(a => a.id === id);
+
+    if (!existe) {
+        res.status(404).json({
+            mensagem: "aluno nao escontrado"
+        });
+    }
+    alunos = alunos.filter(a => a.id !== id);
+    res.status(204).send();
+
+});
+
+// INICIAR SERVIDOR
+
+app.listen(PORT, () => {
+    console.log(`API executando em http://localhost:${PORT}`);
+
+});

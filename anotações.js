@@ -1,5 +1,5 @@
 /* INICIAR PACOTE NODE
-npm init -y
+c
 
 INSTALAR PACOTES NODE
 npm install 
